@@ -5,10 +5,34 @@
 | File                         | What it is                                                                                                                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `features_df_final.csv`      | Hand-crafted features for every 8 s window (6,665 rows, 37 columns). These are the RF's inputs.                                     |
-| `all_data_cache.pkl`         | Cached raw PPG-DaLiA data for all 15 subjects — raw PPG, ACC, HR arrays. Needed for training the CNN on the same windows.           |
+| `all_data_cache.pkl`         | Cached raw PPG-DaLiA data for all 15 subjects — raw PPG, ACC, HR arrays. Needed for training the CNN on the same windows. **Stored as 3 parts via Git LFS — see [Getting `all_data_cache.pkl`](#getting-all_data_cachepkl).** |
 | `final_model_config.json`    | The Random Forest hyperparameters and feature list.                                                                                 |
 | `final_rf_model.joblib`      | The trained Random Forest, fit on all 15 subjects (reference; retrain per LOSO fold for fair comparison).                           |
 | `loso_predictions_final.csv` | Per-window RF predictions under 15-fold LOSO, with per-class probabilities. Needed for ensemble averaging. 6,665 rows × 14 columns. |
+
+## Getting `all_data_cache.pkl`
+
+The raw data cache is ~5.4 GB, which is over GitHub's file size limits, so it is split into 3 parts (`all_data_cache.pkl.part_aa`, `_ab`, `_ac`) stored with Git LFS.
+
+1. Install Git LFS (one time):
+   ```bash
+   brew install git-lfs      # macOS
+   git lfs install
+   ```
+2. Clone the repo (LFS files download automatically):
+   ```bash
+   git clone https://github.com/Divijaaa/HAR_onset_detection.git
+   cd HAR_onset_detection
+   ```
+   If you cloned before installing Git LFS, run `git lfs pull` to download the parts.
+3. Rejoin the parts into the original file:
+   ```bash
+   cat all_data_cache.pkl.part_* > all_data_cache.pkl
+   ```
+   On Windows (Command Prompt):
+   ```
+   copy /b all_data_cache.pkl.part_aa + all_data_cache.pkl.part_ab + all_data_cache.pkl.part_ac all_data_cache.pkl
+   ```
 
 ## How the windows were made
 
